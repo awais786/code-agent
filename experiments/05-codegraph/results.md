@@ -22,3 +22,19 @@ the lines to confirm them. The main session's cost changed by 50% without using 
 still no sign of a large saving. Research is already a small part of the cost.
 
 Decision: not added to the plugin. Revisit only for much larger tickets, where the agent reads far more.
+
+## Second ticket, 2026-12-22
+
+Ticket tutor-contrib-ilmx #9, planning only, fresh clones of the current repositories plus the workspace `CLAUDE.md` and team
+memory. Index update for the fresh code: 3.4 s.
+
+| | No index | With index |
+|---|---|---|
+| Cost | $1.85 | $1.60 |
+| Research agent | $0.64 | $0.49 |
+| Agent lookups | 83 | 57, of which 1 codegraph |
+| Design | Same in both | Same in both |
+| Extra findings | Audit beside honor | Honor beside verified breaks ilmX's verified rule; certificates still need activating |
+
+Decision changed by Awais: the index is part of the research agent. The plugin starts the codegraph server (`.mcp.json`);
+the agent uses it first and falls back to Grep without an index (checked: the tools are absent when there is no index).
