@@ -14,7 +14,7 @@
 
 ## Spec: what is specific to Tutor and Open edX
 - **Reads the installation:** Tutor version, plugins, mounts, release, and the platform commit the LMS container runs, which can differ from the local checkout.
-- **Places the change:** Django plugin, filter, event, Tutor patch, MFE slot or theme before patching the platform, using the ilmX map.
+- **Places the change:** Django plugin, filter, event, Tutor patch, MFE slot or theme before patching the platform, using the project's map in `CLAUDE.md`.
 - **Tests the right copy:** a separate LMS or CMS container with the worktree mounted, because `tutor dev exec` tests the developer's checkout.
 - **Remembers traps:** plugins that also load in Studio, filters dropped from "common" settings, Celery tasks that run in the request.
 - **Leaves to people:** `tutor ... launch`, `stop`, `down`, `restart`, `do init`, `config save`, `images build`, and migrations on the site's database.
