@@ -23,3 +23,16 @@ lines of the checkout named in `code.txt`.
 The Sonnet review again cited lines inside `diff.patch` (`course_defaults.py:116` in a 61-line file), and this time
 nothing caught it, because the main session only checked blocker and major findings. The skill now checks every
 `path:line` against the checkout, and the agent must Read a file before citing it.
+
+## Plan review against built-in code review, 2026-12-23
+
+Both on #25, in parallel, posting denied.
+
+| | Plan review (`tutor-review-agent`) | Built-in `/code-review high` |
+|---|---|---|
+| Cost, time | $0.29, 70 s | $1.46, 397 s |
+| Found | 4 minor gaps (no import test, Studio checks not in the branch, an untested fallback, a theoretical race) | 1 important: a rerun of a paid course gets a free `honor` mode, so learners earn certificates for free and miss the move to verified |
+
+The plan review reported decision 1 ("staff delete `honor`") as followed, because the plan had agreed to it; the built-in
+review judged what happens in real use. Decision (Awais): keep only the better one. `/openedx:review` now runs the built-in
+review at `high`; `tutor-review-agent` and `review-run` were removed.
