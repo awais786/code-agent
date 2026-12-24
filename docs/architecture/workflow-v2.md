@@ -2,11 +2,13 @@
 
 **Product:** `openedx-claude-plugin`  
 **Date:** December 2026 (decisions applied 2026-12-23)  
-**Status:** Proposed, v2.1: the decisions in section 0 apply and override anything below that differs  
+**Status:** the first release (section 15) is built; the rest is proposed. v2.1: the decisions in section 0 apply and override anything below that differs  
 **Runtime:** Claude Code native
 
 > The plugin is now called `code`, and `/openedx:ticket` is `/code:openedx`. This specification covers only that workflow. Since it was
 > written, publishing has an extra gate: decision 5 no longer holds, see [Safety](../../README.md#safety).
+> Where this page says `task.yaml` and `verification.yaml`, the files are `task.json` and `verification.json`, and `skills/ticket/` is
+> `skills/openedx/`. [Existing] and [Proposed] describe plugin 0.4.0, not today.
 
 ## 0. Decisions (2026-12-23)
 
