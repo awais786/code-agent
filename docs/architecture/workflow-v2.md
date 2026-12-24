@@ -26,11 +26,9 @@ waits for a measurement.
     Agent reports stay Markdown.
 11. **Safety invariant:** the workflow never changes the running site. It reads Tutor settings to tell development,
     staging and production apart before it proposes or runs any operation.
-12. **Code index and cost are recorded per ticket** [Proposed]: `task.json` keeps the `/openedx:index` report (ready or
-    missing, files indexed, last sync) and the cost of each step (main session and each agent, tokens and an estimated
-    dollar figure). The first-release trial runs research with and without the index on the same tickets, so its effect
-    on cost is measured, not assumed. Earlier single runs were mixed: research cost $0.56 against $0.42 with the index on
-    one ticket, $0.49 against $0.64 on another, and research was about a tenth of a ticket's cost.
+12. **Cost is recorded per ticket; there is no code index:** `task.json` keeps the cost of each step (main session and each
+    agent, tokens and an estimated dollar figure). The codegraph index was removed in 0.8.0: in
+    [experiment 11](../../experiments/11-research-cost/README.md) it made research no cheaper and no clearly better.
 
 ## 1. Executive summary
 
@@ -68,7 +66,6 @@ The current repository provides the foundation:
 | `/openedx:ticket` | Ticket-to-draft-PR workflow |
 | Project Intelligence | Maps installation and repositories |
 | Research | Read-only code investigation |
-| CodeGraph | Code navigation and indexing |
 | Test Run | Runs tests and lint in a separate context |
 | Review | Independent code review |
 | E2E | Tests against temporary LMS and Studio |
@@ -97,7 +94,7 @@ Retain the existing workflow and components where they work. Improve their contr
 - A mandatory Python backend.
 - A cloud-hosted multi-agent platform.
 - Autonomous production deployment or merging.
-- Replacing CodeGraph with another memory system.
+- A code index or a code graph (decision 12).
 
 ## 3. Target architecture
 
@@ -106,7 +103,7 @@ The architecture has four logical layers:
 1. **Engineering interface:** Claude Code commands and skills such as `/openedx:ticket`, `/openedx:research`, `/openedx:review`, and `/openedx:e2e`.
 2. **Workflow orchestration:** Ticket lifecycle, routing, checkpoints, approvals, and recovery.
 3. **Engineering specialists:** Research, planning, implementation, review, and verification.
-4. **Engineering intelligence:** Project Intelligence, CodeGraph, knowledge, task evidence, and evaluation.
+4. **Engineering intelligence:** Project Intelligence, knowledge, task evidence, and evaluation.
 
 ### Runtime
 
@@ -263,7 +260,6 @@ Inputs:
 - Repository locations and base branches.
 - Tutor configuration and mounts.
 - Relevant Project Intelligence.
-- CodeGraph availability.
 
 Outputs:
 - Actual execution path.
@@ -835,7 +831,7 @@ The first release shows one complete workflow:
 6. Produce a requirement-to-proof table.
 7. Save the workflow state and verification results.
 8. Resume an interrupted workflow without repeating completed work.
-9. Record the code index state and the cost of each step in `task.json`.
+9. Record the cost of each step in `task.json`.
 
 Try it on one real ticket, then on a second, to check that it is not tailored to the first. Phases 2 to 6 beyond this wait
 until the MVP has worked on both.
@@ -874,7 +870,7 @@ MVP acceptance: AC-01, AC-02, AC-06, AC-07, AC-08, AC-09, AC-10, AC-12 and AC-14
 | Risk | Four levels (section 8.1) |
 | State storage | Local task artifacts |
 | Communication | Markdown reports; `task.yaml` and `verification.yaml` with a checker script |
-| Code intelligence | CodeGraph |
+| Code search | Grep and Read, in the research agent |
 | Project knowledge | Project Intelligence |
 | Persistent knowledge | Existing Knowledge skill |
 | Verification | Tutor test agent + E2E |
