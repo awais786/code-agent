@@ -5,6 +5,9 @@
 **Status:** Proposed, v2.1: the decisions in section 0 apply and override anything below that differs  
 **Runtime:** Claude Code native
 
+> The plugin is now called `code`, and `/openedx:ticket` is `/code:openedx`. This specification covers only that workflow. Since it was
+> written, publishing has an extra gate: decision 5 no longer holds, see [Safety](../../README.md#safety).
+
 ## 0. Decisions (2026-12-23)
 
 Labels used in this document: **[Existing]** works in plugin 0.4.0 today; **[Proposed]** is new work; **[Deferred]**
