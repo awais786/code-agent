@@ -1,5 +1,7 @@
 # Code index (codegraph) for research, 2026-12-22
 
+> **No longer so:** the index was removed from the plugin in 0.8.0, after [experiment 11](../11-research-cost/README.md).
+
 Question: does a code index cut research cost, as such tools claim? Ticket ilmx-features-app #18, planning only, same
 snapshot, prompt and settings as experiment 04. The research agent got codegraph 1.0.1's four lookup tools (search, explore,
 node, callers) next to Read, Grep and Glob, and was told to use them first. One run; scored by Claude, not blind.

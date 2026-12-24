@@ -1,6 +1,7 @@
 # More robust `/openedx:ticket`: design
 
-> Replaced on 2026-12-21 by `docs/team-workflow.md`. Only the guard design here is still current.
+> Kept for the record, not followed. Replaced on 2026-12-21 by [`team-workflow.md`](team-workflow.md), and later by the plugin's own steps. The
+> guard described here was not kept either: today's hook, `skills/openedx/pr_guard.py`, checks only what publishes a ticket's work.
 
 Status: approved by Awais, 2026-12-20.
 
